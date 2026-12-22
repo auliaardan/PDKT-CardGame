@@ -1,63 +1,150 @@
 <!DOCTYPE html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>PDKT dengan kartu</title>
-    <meta name="author" content="Aulia Rahman Ardan">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="http://fonts.cdnfonts.com/css/gagalin" rel="stylesheet">
-    <link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>50 Colors of Us | Game kartu buat berdua</title>
+  <meta name="author" content="Aulia Rahman Ardan">
+  <meta name="description" content="Game kartu PDKT buat berdua: 400 pertanyaan dan tantangan, dari receh sampai mesra. Satu HP, dua orang, 50 warna.">
+  <meta name="theme-color" content="#95fcff">
+  <link rel="canonical" href="https://auliaardan.github.io/PDKT-CardGame/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="50 Colors of Us">
+  <meta property="og:description" content="Game kartu buat berdua, dari receh sampai mesra.">
+  <meta property="og:url" content="https://auliaardan.github.io/PDKT-CardGame/">
+  <meta property="og:image" content="https://auliaardan.github.io/PDKT-CardGame/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ShantellSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <header>
-        <img class="img-logo" src="assets/logo.png" alt="MomaBobaStudio Logo">
-        <h1>50 COLORS OF US</h1>
-    </header>
-    <main>
-        <div class="content">
-            <article class="game-screen">
-                <div class="start-menu">
-                    <div>
-                        <h1 class="countdown">50 COLORS<br>OF US!</h1>
-                    </div>
-                    <button id="startButton" type="button">Start Game</button>
-                </div>
-                <div class="card-holder">
-                    <div class="scene scene--card card-1">
-                        <div class="card">
-                        <div id="card_front_1" class="card__face card__face--front"></div>
-                        <div class="card__face card__face--back">
-                            <div id="card_back_1" class="card-text-area">
-                                Test
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-                    <div class="scene scene--card">
-                        <div class="card">
-                        <div id="card_front_2" class="card__face card__face--front"></div>
-                        <div class="card__face card__face--back">
-                            <div id="card_back_2" class="card-text-area">
-                                Test
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-            <article class="description">
-                <h1>About 50 Colors of Us</h1>
-                <p>Life is but a bunch of colors mixed together, twisting and turning to create unique shades and contrasts. How could 2 colors unite, if they truly have not understood each other? 50 Colors of Us is here to help you know more about each other, in a fun way!</p>
-            </article>
+  <div class="sky" id="sky" aria-hidden="true">
+    <i class="cloud"></i><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i>
+  </div>
+
+  <p class="warn" role="note"><strong>Khusus pasangan yang sudah menikah.</strong> <span>Pembuat game ini berlepas diri dan tidak bertanggung jawab atas zina yang mungkin terjadi karena permainan ini.</span></p>
+
+  <noscript><p class="noscript">Game ini butuh JavaScript. Nyalakan dulu, ya.</p></noscript>
+
+  <main>
+    <!-- Beranda -->
+    <section class="view home" id="v-home">
+      <button class="icon-btn mute" type="button" data-mute aria-label="Suara"></button>
+      <h1 class="logo" tabindex="-1">50 Colors<br>of Us!</h1>
+      <p class="tagline">Satu HP, dua orang, dua warna. Lihat jadinya apa.</p>
+
+      <div class="us" id="us">
+        <div class="blobs" aria-hidden="true"><i class="blob b0"></i><i class="blob b1"></i></div>
+        <div class="who w0">
+          <input id="n0" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Nama pemain pertama" placeholder="Nama kamu">
+          <button type="button" data-tint="0">Ganti warna</button>
         </div>
-        <aside>
-            <img class="img-face" src="assets/Face.png" alt="Foto Ardan" width="50%">
-            <h3>Aulia Rahman Ardan</h3>
-            <p>Founder and Developer of MomaBobaStudio</p>
-            <a href="https://linktr.ee/InspiredByArdan" target="_blank">Other Projects</a> 
-        </aside>
-    </main>
-    <footer>
-        <p>© MomaBobaStudio <script>document.write(new Date().getFullYear());</script></p>
-    </footer>
-    <script src="assets/MainBrain.js"></script>
+        <div class="who w1">
+          <input id="n1" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Nama pemain kedua" placeholder="Nama dia">
+          <button type="button" data-tint="1">Ganti warna</button>
+        </div>
+      </div>
+
+      <h2 id="decks-h">Pilih tumpukan kartunya</h2>
+      <ul class="decks" id="decks" aria-labelledby="decks-h"></ul>
+
+      <a class="palette-strip" href="#palet">
+        <span class="dots" id="dots" aria-hidden="true"></span>
+        <span class="palette-label" id="palette-label"></span>
+      </a>
+
+      <div class="about">
+        <div class="about-text">
+          <h2>Cara mainnya</h2>
+          <p>Ambil satu dari dua kartu. Yang satu membacakan, yang satu menjawab. Yang membacakan memilih reaksinya, dan reaksi itu jadi satu warna baru di palet kalian. Kumpulkan sampai 50.</p>
+          <p>Kartu boleh dilewati kapan saja, tanpa alasan.</p>
+          <h2>Kenapa 50 warna?</h2>
+          <p>Hidup itu kumpulan warna yang bercampur, berputar, dan jadi corak yang unik. Gimana dua warna bisa menyatu kalau belum saling mengerti? Game ini membantu kalian saling kenal, dengan cara yang seru.</p>
+        </div>
+        <figure class="first-card">
+          <img src="assets/original-card.webp" width="400" height="800" loading="lazy" alt="Kartu asli 50 Colors of Us, Grey Area Edition, dengan awan merah muda di langit biru">
+          <figcaption>Kartu pertama, 2022</figcaption>
+        </figure>
+        <div class="maker">
+          <img src="assets/face.webp" width="320" height="320" loading="lazy" alt="Foto Ardan">
+          <img class="studio" src="assets/logo.png" width="500" height="500" loading="lazy" alt="Logo MomaBobaStudio">
+          <p><b>Aulia Rahman Ardan</b><br>MomaBobaStudio<br><a href="https://auliaardan.github.io/inspired/">Portofolio</a> <a href="https://linktr.ee/InspiredByArdan">Proyek lain</a></p>
+        </div>
+      </div>
+      <footer>Nama, warna, dan kartu kalian cuma disimpan di perangkat ini.</footer>
+    </section>
+
+    <!-- Main kartu dan dadu -->
+    <section class="view play" id="v-play" hidden>
+      <div class="bar">
+        <a class="back" href="#">Dek lain</a>
+        <button class="icon-btn" type="button" data-mute aria-label="Suara"></button>
+        <a class="count" href="#palet"><i></i><span data-count></span></a>
+      </div>
+      <h1 class="turn" id="turn" tabindex="-1"></h1>
+      <div class="stage" id="stage"></div>
+      <div class="after" id="after"></div>
+    </section>
+
+    <!-- Kompak Nggak? -->
+    <section class="view duel" id="v-duel" hidden>
+      <div class="half h1" id="half1"></div>
+      <div class="mid">
+        <a class="back" href="#">Dek lain</a>
+        <p id="duel-say" aria-live="polite" tabindex="-1"></p>
+        <button type="button" id="flip" aria-label="Putar sisi atas">Putar</button>
+        <button type="button" id="duel-next" class="btn" hidden>Lanjut</button>
+      </div>
+      <div class="half h0" id="half0"></div>
+    </section>
+
+    <!-- Gerbang nikah -->
+    <section class="view gate" id="v-gate" hidden>
+      <h1 id="gate-h" tabindex="-1">Sebentar. Sudah halal belum?</h1>
+      <p>Dek ini cuma buat suami istri. Kalau kalian memang sudah menikah satu sama lain, masing-masing sentuh satu cincin.</p>
+      <div class="rings" id="rings">
+        <button type="button" class="ring r0" aria-pressed="false"><svg viewBox="0 0 120 140" aria-hidden="true"><circle cx="60" cy="84" r="42" fill="none" stroke-width="13"/><path d="M42 30 60 8l18 22-18 16z"/></svg><span></span></button>
+        <button type="button" class="ring r1" aria-pressed="false"><svg viewBox="0 0 120 140" aria-hidden="true"><circle cx="60" cy="84" r="42" fill="none" stroke-width="13"/><path d="M42 30 60 8l18 22-18 16z"/></svg><span></span></button>
+        <strong class="sah" id="sah" aria-live="assertive"></strong>
+      </div>
+      <p class="gate-note">Pembuat game berlepas diri dari zina yang mungkin terjadi. Di dalam, kalian berdua boleh bilang lewat atau stop kapan saja.</p>
+      <a class="btn" href="#">Belum menikah, balik dulu</a>
+    </section>
+
+    <!-- Palet -->
+    <section class="view palette" id="v-palette" hidden>
+      <div class="bar"><a class="back" href="#">Dek lain</a></div>
+      <h1 id="pal-h" tabindex="-1"></h1>
+      <p id="pal-p"></p>
+      <ol class="swatches" id="swatches"></ol>
+      <div class="pal-actions">
+        <button type="button" class="btn" id="save-img">Simpan jadi gambar</button>
+        <button type="button" class="btn ghost" id="reset">Mulai palet baru</button>
+      </div>
+    </section>
+
+    <!-- Tulis kartu -->
+    <section class="view write" id="v-write" hidden>
+      <div class="bar"><a class="back" href="#">Dek lain</a></div>
+      <h1 tabindex="-1">Tulis kartu kalian</h1>
+      <p>Pertanyaan rahasia, tantangan aneh, apa saja. Dia baru tahu waktu kartunya kebuka.</p>
+      <form id="own-form">
+        <label class="sr" for="own-text">Isi kartu</label>
+        <textarea id="own-text" maxlength="140" rows="3" required placeholder="Contoh: Ceritakan lagi soal kamu kejebak hujan waktu itu."></textarea>
+        <button class="btn" type="submit">Selipkan ke dek</button>
+      </form>
+      <p id="own-count" aria-live="polite"></p>
+      <ul id="own-list"></ul>
+      <a class="btn" id="own-play" href="#kalian">Mainkan dek ini</a>
+    </section>
+  </main>
+
+  <div class="flood" id="flood" hidden><p><b></b><small></small></p></div>
+  <dialog id="memo"><p class="memo-c"></p><h2></h2><p class="memo-q"></p><button type="button" class="btn">Tutup</button></dialog>
+  <p class="toast" id="toast" role="status"></p>
+
+  <script src="assets/decks.js" defer></script>
+  <script src="assets/MainBrain.js" defer></script>
 </body>
+</html>
