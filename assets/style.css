@@ -245,10 +245,6 @@ main { flex: 1; display: flex; flex-direction: column; }
 .first-card { transform: rotate(4deg); text-align: center; }
 .first-card img { display: block; width: 170px; height: auto; border-radius: 10px; }
 .first-card figcaption { margin-top: .5rem; font-size: .875rem; }
-.maker { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
-.maker img { width: 76px; height: 76px; }
-.maker .studio { margin-left: -.6rem; }
-.maker a { display: inline-block; padding: .35rem .8rem .35rem 0; }
 .home footer { margin-top: 2.4rem; font-size: .9375rem; }
 
 /* ---------- Main ---------- */
