@@ -61,30 +61,30 @@ const buzz = p => navigator.vibrate?.(p);
 function face(kind) {
   const I = '#2a1454';
   const heart = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 9C-14-1-9-12-3.500-9.500-1.500-8.600 0-6 0-6s1.500-2.600 3.500-3.500C9-12 14-1 0 9z" fill="#f0307f"/>`;
-  const blush = '<g fill="#ff5fa8" opacity=".6"><ellipse cx="17" cy="66" rx="10" ry="6"/><ellipse cx="103" cy="66" rx="10" ry="6"/></g>';
   const eye = (x, pupil = `<circle r="9" fill="${I}"/><circle cx="3" cy="-3" r="3" fill="#fff"/>`, iris = '#fff') =>
     `<circle cx="${x}" cy="40" r="19" fill="${iris}"/><g transform="translate(${x} 40)"><g class="pupil">${pupil}</g></g>`;
   const lids = '<g class="lids" fill="var(--deck, #fff)"><circle cx="38" cy="40" r="20"/><circle cx="82" cy="40" r="20"/></g>';
   const half = `<path d="M18 40a20 20 0 0 1 40 0zM62 40a20 20 0 0 1 40 0z" fill="var(--deck)"/><path d="M18 40h40M62 40h40" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`;
   const line = d => `<path d="${d}" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const laugh = `<path d="M34 66h52q-3 28-26 28T34 66z" fill="${I}"/><path d="M45 87q15-13 30 0-6 7-15 7t-15-7z" fill="#ff7ec0"/>`;
   const love = heart(0, 0, .95);
+  const tears = '<g fill="#5cc4f2"><path d="M12 48q-11 15-1 20 11-3 1-20z"/><path d="M108 48q11 15 1 20-11-3-1-20z"/></g>';
+  /* Cuma mata. Jangan ditambah mulut, supaya kartunya nggak jadi seperti makhluk. */
   const art = {
-    grey: () => eye(38) + eye(82) + lids + line('M14 40a24 24 0 1 0 48 0a24 24 0 1 0-48 0M58 40a24 24 0 1 0 48 0a24 24 0 1 0-48 0') + line('M48 80q12 7 24 0'),
-    receh: () => eye(38) + eye(82) + lids + laugh + '<g fill="#5cc4f2"><path d="M12 48q-11 15-1 20 11-3 1-20z"/><path d="M108 48q11 15 1 20-11-3-1-20z"/></g>',
-    baper: () => blush + eye(38, love) + eye(82, love) + lids + line('M44 74q16 15 32 0'),
-    tod: () => eye(38) + eye(82) + lids + line('M20 22q18-7 36 2') + line('M66 12q17-12 34 0') + line('M44 80q20 8 34-9'),
-    deep: () => eye(38) + eye(82) + half + `<ellipse cx="60" cy="80" rx="6" ry="7" fill="${I}"/><path d="M104 2a15 15 0 1 0 13 22A13 13 0 0 1 104 2z" fill="#ffe66b"/>`,
-    kompak: () => '<circle cx="36" cy="48" r="43" fill="var(--c0)"/><circle cx="84" cy="48" r="43" fill="var(--c1)" style="mix-blend-mode:multiply"/>' + eye(38) + eye(82) + line('M40 72q20 18 40 0'),
-    halal: () => blush + eye(82) + line('M20 42q18 14 36 0') + '<path d="M62 40a20 20 0 0 1 40 0z" fill="var(--deck)"/>' + line('M62 40h40') + line('M46 76q14 11 28 0'),
-    redup: () => blush + eye(38) + eye(82) + half + line('M42 76q18 13 34-5'),
-    dadu: () => '<rect x="4" y="2" width="112" height="100" rx="24" fill="#ffeaf1" transform="rotate(-6 60 50)"/>' + eye(38, undefined, '#ffc2d6') + eye(82, undefined, '#ffc2d6') + line('M44 76q16 13 32 0'),
-    kalian: () => eye(38) + eye(82) + lids + line('M42 74h36') + '<path d="M60 76h15v9a7.500 7.500 0 0 1-15 0z" fill="#ff5fa8"/><g transform="rotate(38 104 16)"><path d="M98-6h12v32l-6 10-6-10z" fill="#ffd53d"/><path d="M101 31h6l-3 5z" fill="#2a1454"/><path d="M98-6h12v6H98z" fill="#ff7ec0"/></g>',
-    ngakak: () => line('M22 44l15-12 15 12M68 44l15-12 15 12') + laugh,
-    meleleh: () => blush + heart(38, 40, 1.7) + heart(82, 40, 1.7) + line('M44 74q16 15 32 0'),
-    kaget: () => '<g fill="#7fd6ff"><circle cx="38" cy="40" r="21"/><circle cx="82" cy="40" r="21"/></g>' + `<g fill="${I}"><circle cx="38" cy="40" r="6"/><circle cx="82" cy="40" r="6"/><ellipse cx="60" cy="82" rx="8" ry="11"/></g>`
+    grey: () => eye(38) + eye(82) + lids + line('M14 40a24 24 0 1 0 48 0a24 24 0 1 0-48 0M58 40a24 24 0 1 0 48 0a24 24 0 1 0-48 0'),
+    receh: () => eye(38) + eye(82) + lids + tears,
+    baper: () => eye(38, love) + eye(82, love) + lids,
+    tod: () => eye(38) + eye(82) + lids + line('M20 22q18-7 36 2') + line('M66 12q17-12 34 0'),
+    deep: () => eye(38) + eye(82) + half + '<path d="M104 2a15 15 0 1 0 13 22A13 13 0 0 1 104 2z" fill="#ffe66b"/>',
+    kompak: () => eye(38, undefined, 'var(--c0)') + eye(82, undefined, 'var(--c1)') + lids,
+    halal: () => eye(82) + line('M20 42q18 14 36 0') + '<path d="M62 40a20 20 0 0 1 40 0z" fill="var(--deck)"/>' + line('M62 40h40'),
+    redup: () => eye(38) + eye(82) + half,
+    dadu: () => '<rect x="6" y="-8" width="108" height="96" rx="24" fill="#ffeaf1" transform="rotate(-6 60 40)"/>' + eye(38, undefined, '#ffc2d6') + eye(82, undefined, '#ffc2d6'),
+    kalian: () => eye(38) + eye(82) + lids + '<g transform="rotate(38 104 16)"><path d="M98-6h12v32l-6 10-6-10z" fill="#ffd53d"/><path d="M101 31h6l-3 5z" fill="#2a1454"/><path d="M98-6h12v6H98z" fill="#ff7ec0"/></g>',
+    ngakak: () => line('M20 47l17-14 17 14M66 47l17-14 17 14') + tears,
+    meleleh: () => heart(38, 40, 1.9) + heart(82, 40, 1.9),
+    kaget: () => '<g fill="#7fd6ff"><circle cx="38" cy="42" r="21"/><circle cx="82" cy="42" r="21"/></g>' + `<g fill="${I}"><circle cx="38" cy="42" r="6"/><circle cx="82" cy="42" r="6"/></g>` + line('M26 13q12-8 24 0M70 13q12-8 24 0')
   }[kind];
-  return `<svg viewBox="0 0 120 104" aria-hidden="true">${art()}</svg>`;
+  return `<svg viewBox="0 0 120 80" aria-hidden="true">${art()}</svg>`;
 }
 const backArt = (d, label = d.name, lock = false) =>
   `<span class="back-art d-${d.id}">${lock ? '<span class="lock">Suami istri</span>' : ''}${face(d.face)}<b>${esc(label)}</b></span>`;
@@ -99,7 +99,7 @@ function look(e) {
     for (const svg of $$('.view:not([hidden]) svg:has(.pupil)')) {
       const r = svg.getBoundingClientRect();
       if (!r.width) continue;
-      const a = Math.atan2(e.clientY - r.top - r.height * .4, e.clientX - r.left - r.width / 2);
+      const a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
       const t = `translate(${(Math.cos(a) * 8).toFixed(1)}px, ${(Math.sin(a) * 8).toFixed(1)}px)`;
       for (const p of $$('.pupil', svg)) p.style.transform = t;
     }
@@ -280,9 +280,10 @@ function deal() {
       <div class="flipper">
         <button type="button" class="face" aria-label="Buka kartu ${esc(c.kind || i + 1)}">${backArt(deck, c.kind || deck.name)}</button>
         <div class="face front" inert>
-          ${c.kind ? `<span class="kind">${esc(c.kind)}</span>` : ''}
-          <p class="q${c.q.length > (c.sec ? 52 : 85) ? ' long' : ''}" aria-live="polite"></p>
-          ${c.sec ? `<button type="button" class="timer" data-sec="${c.sec}">Mulai ${clock(c.sec)}</button>` : ''}
+          ${face(deck.face)}
+          <div class="say"><p class="q${c.q.length > (c.sec ? 52 : 85) ? ' long' : ''}" aria-live="polite"></p>
+          ${c.sec ? `<button type="button" class="timer" data-sec="${c.sec}">Mulai ${clock(c.sec)}</button>` : ''}</div>
+          <b class="kind">${esc(c.kind || deck.name)}</b>
         </div>
       </div>
     </div>`).join('');
